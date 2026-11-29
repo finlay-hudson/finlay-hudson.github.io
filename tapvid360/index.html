@@ -237,6 +237,12 @@
     <div class="container">
         <div class="container-fluid">
             <h2 class="title has-text-centered is-3">TAPVid360-10k Dataset</h2>
+            <div class="has-text-justified" style="width: 72%; margin: 0 auto 20px;">
+                <b>Update (26 Nov 2026): TAPVid360-10k v1.1.</b> We corrected the in-frame / out-of-frame labels. In v1.0,
+                the version used in the paper, points behind the camera could be labelled in frame (10.8% of the in-frame
+                labels). Nothing else changed, so results over all points are the same. v1.0 is still available. See the
+                <a href="https://github.com/finlay-hudson/TAPVid360#dataset-versions">code README</a> for details.
+            </div>
             <h6 class="title has-text-centered" style="font-size: 1.75rem;">Examples</h6>
 
             <div class="row py-3 mt-1 bg-dark" style="width: 100vw; margin-left: calc(-50vw + 50%);">
@@ -413,6 +419,92 @@
 
             <div class="row">
                 <div class="col-lg-12 has-text-centered text-center">
+                    <p><b>Corrected results (dataset v1.1)</b></p>
+                    <div style="overflow-x: auto; max-width: 1200px; margin: 0 auto 10px;">
+                        <table style="width: 100%; border-collapse: collapse; background: #ffffff;">
+                            <thead>
+                            <tr style="border-top: 2px solid #222; border-bottom: 1px solid #222;">
+                                <th style="text-align: left; padding: 8px 12px;">Method</th>
+                                <th style="padding: 8px;">&lt; &delta;<sup>x</sup><sub>avg,all</sub> &uarr;</th>
+                                <th style="padding: 8px;">&lt; &delta;<sup>x</sup><sub>avg,if</sub> &uarr;</th>
+                                <th style="padding: 8px;">&lt; &delta;<sup>x</sup><sub>avg,oof</sub> &uarr;</th>
+                                <th style="padding: 8px;">AD<sup>x</sup><sub>avg,all</sub> &darr;</th>
+                                <th style="padding: 8px;">AD<sup>x</sup><sub>avg,if</sub> &darr;</th>
+                                <th style="padding: 8px;">AD<sup>x</sup><sub>avg,oof</sub> &darr;</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td style="text-align: left; padding: 8px 12px;">TAPNext</td>
+                                <td style="padding: 8px;">0.0083</td>
+                                <td style="padding: 8px;">0.0219</td>
+                                <td style="padding: 8px;">0.0004</td>
+                                <td style="padding: 8px;">51.75</td>
+                                <td style="padding: 8px;">23.44</td>
+                                <td style="padding: 8px;">66.78</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: left; padding: 8px 12px;">TAPIR</td>
+                                <td style="padding: 8px;">0.0106</td>
+                                <td style="padding: 8px;">0.0282</td>
+                                <td style="padding: 8px;">0.0003</td>
+                                <td style="padding: 8px;">49.81</td>
+                                <td style="padding: 8px;">19.90</td>
+                                <td style="padding: 8px;">65.82</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: left; padding: 8px 12px;">BootsTAPIR</td>
+                                <td style="padding: 8px;">0.0120</td>
+                                <td style="padding: 8px;">0.0314</td>
+                                <td style="padding: 8px;">0.0005</td>
+                                <td style="padding: 8px;">48.09</td>
+                                <td style="padding: 8px;">19.55</td>
+                                <td style="padding: 8px;">63.27</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: left; padding: 8px 12px;">TAPIP3D*</td>
+                                <td style="padding: 8px;"><b>0.2477</b></td>
+                                <td style="padding: 8px;">0.5335</td>
+                                <td style="padding: 8px;">0.0820</td>
+                                <td style="padding: 8px;">36.21</td>
+                                <td style="padding: 8px;">10.82</td>
+                                <td style="padding: 8px;">49.38</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: left; padding: 8px 12px;">SpatialTracker</td>
+                                <td style="padding: 8px;">0.2239</td>
+                                <td style="padding: 8px;">0.5583</td>
+                                <td style="padding: 8px;">0.0295</td>
+                                <td style="padding: 8px;">38.88</td>
+                                <td style="padding: 8px;">8.34</td>
+                                <td style="padding: 8px;">54.72</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: left; padding: 8px 12px;">CoTracker3 (offline)*</td>
+                                <td style="padding: 8px;">0.2405</td>
+                                <td style="padding: 8px;"><b>0.6291</b></td>
+                                <td style="padding: 8px;">0.0144</td>
+                                <td style="padding: 8px;">37.71</td>
+                                <td style="padding: 8px;">3.53</td>
+                                <td style="padding: 8px;">55.82</td>
+                            </tr>
+                            <tr style="border-top: 1px solid #222; border-bottom: 2px solid #222;">
+                                <td style="text-align: left; padding: 8px 12px;"><i>Ours</i> (CoTracker360)</td>
+                                <td style="padding: 8px;">0.2386</td>
+                                <td style="padding: 8px;">0.4616</td>
+                                <td style="padding: 8px;"><b>0.1123</b></td>
+                                <td style="padding: 8px;"><b>8.27</b></td>
+                                <td style="padding: 8px;"><b>2.93</b></td>
+                                <td style="padding: 8px;"><b>11.17</b></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p style="font-size: 0.9rem; margin-bottom: 30px;">
+                        *TAPIP3D was scored over 1,279 samples and CoTracker3 over 8,137, those with saved predictions.
+                        The <a href="https://github.com/finlay-hudson/TAPVid360#dataset-versions">code README</a> compares v1.0 and v1.1.
+                    </p>
+                    <p><b>Results in the paper (dataset v1.0)</b></p>
                     <img class="img-fluid mb-4" src="imgs/results_table.png"
                          width="1200"
                          style="display: block; margin-left: auto; margin-right: auto; border: 2px solid #000;">
