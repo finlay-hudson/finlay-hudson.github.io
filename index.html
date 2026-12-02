@@ -1,508 +1,486 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-    <title>Finlay Hudson</title>
-
-    <!-- Meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Finlay Hudson</title>
+    <meta name="description"
+          content="Finlay Hudson: Senior Applied Researcher at Hudl and PhD student at the University of York, working on tracking and segmentation beyond what the camera can see.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Finlay Hudson">
+    <meta property="og:description"
+          content="Senior Applied Researcher at Hudl and PhD student at the University of York. Publications, code and datasets.">
+    <meta property="og:url" content="https://finlay-hudson.github.io/">
+    <meta property="og:image" content="https://finlay-hudson.github.io/assets/imgs/face.png">
 
-    <!-- Bootstrap CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" type="text/css" href="assets/bootstrap/styles.css?v=3">
     <link href="assets/bootstrap/bootstrap.css" rel="stylesheet">
-    <script src="https://kit.fontawesome.com/b7a3822f24.js" crossorigin="anonymous"></script>
-
-    <!-- Custom Styles -->
     <style>
+        :root {
+            --bg: #181a1b;
+            --panel: #1e2122;
+            --card: #202425;
+            --border: #2c3133;
+            --text: #e6e6e6;
+            --muted: #b4bac0;
+            --heading: #ffffff;
+            --link: #4ea1ff;
+            --accent: #a0b0d8;
+        }
+        html { scroll-behavior: smooth; }
         body {
             font-family: 'Open Sans', sans-serif;
             font-size: 16px;
-            background-color: #181a1b;
-            /*background-color: #FFFFFF;*/
-            color: #4F6071;
+            line-height: 1.6;
+            background-color: var(--bg);
+            color: var(--text);
         }
+        a { color: var(--link); }
+        a:hover { color: #8cc2ff; text-decoration: none; }
+        img { border-radius: 50%; }
 
-        h1 {
-            font-weight: 300;
-            font-size: 2rem;
-            color: #FFFFFF;
-        }
-
-        h3 {
-            font-weight: 300;
-            font-size: 1.5rem;
-            color: #FFFFFF;
-        }
-
+        /* ---- Header ---- */
         #header {
-            background-color: #1e2122;
-            /*background-color: #FFFFFF;*/
-            /*background-color: #fcedd9;*/
-            display: flex;
-            align-items: flex-end;
-            padding-top: 60px;
-            padding-bottom: 60px;
+            background-color: var(--panel);
+            padding: 64px 0 56px;
+            border-bottom: 1px solid var(--border);
         }
-
-        #footer {
-            background-color: #181a1b;
-            padding: 60px;
-        }
-
         #portrait {
-            border: 3px solid white;
+            width: 100%;
+            max-width: 220px;
+            border: 3px solid #ffffff;
         }
-
-        #header-text {
-            margin-top: 60px;
-            margin-left: 220px;
-            color: #FFFFFF;
+        #header-name {
+            font-size: 2.6rem;
+            font-weight: 600;
+            color: var(--heading);
+            line-height: 1.15;
         }
-
-        #header-text-name {
-            font-size: 40px;
-            color: #FFFFFF;
+        #header-role {
+            font-size: 1.15rem;
+            color: var(--text);
+            margin-top: 10px;
         }
-
-        #header-text-email {
-            font-size: 20px;
-            font-style: italic;
-            color: #FFFFFF;
+        #header-role .sep { color: var(--accent); margin: 0 8px; }
+        #header-role .nowrap { white-space: nowrap; }
+        #header-affil {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-top: 4px;
         }
-
-        #header-text-dept {
-            font-size: 20px;
-            color: #FFFFFF;
+        #header-affil a { color: var(--muted); }
+        #header-affil a:hover { color: var(--heading); }
+        .social-links { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            color: var(--text);
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.03);
+            transition: border-color 0.15s, color 0.15s;
         }
+        .social-links a:hover { border-color: var(--link); color: var(--heading); }
+        .social-links i { color: var(--accent); width: 1em; text-align: center; }
 
-        .header-text-desc {
-            font-size: 20px;
-            color: #FFFFFF;
+        /* ---- Sections ---- */
+        section { padding-top: 56px; }
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 300;
+            color: var(--heading);
+            margin-bottom: 28px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
         }
+        .bio { font-size: 1rem; color: var(--text); max-width: 900px; }
 
-        .main-text-desc {
-            font-size: 15px;
-            color: #FFFFFF;
+        /* ---- Publication cards ---- */
+        .pub {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
         }
-
-        .vspace-top {
-            margin-top: 30px;
+        .pub-media {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
         }
-
-        .vspace-top-news {
-            margin-top: 15px;
+        .pub-media video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
-
-        .paper-image {
-            width: 150px;
+        .venue {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--bg);
+            background: var(--accent);
+            border-radius: 4px;
+            padding: 2px 8px;
         }
-
-        .paper-desc {
-            font-size: 15px;
-            font-weight: bold;
-            color: #FFFFFF;
+        .venue.preprint { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+        .pub-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--heading);
+            margin-top: 10px;
         }
-
-        .news-date {
-            font-weight: bold;
-            color: #FFFFFF;
+        .pub-title a { color: var(--heading); }
+        .pub-title a:hover { color: var(--link); }
+        .pub-authors { font-size: 0.95rem; margin-top: 6px; color: var(--muted); }
+        .pub-authors .me { color: var(--heading); font-weight: 600; }
+        .pub-desc { font-size: 0.95rem; color: var(--text); margin-top: 8px; margin-bottom: 0; }
+        .pub-links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .pub-links a {
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border: 1px solid #ffffff;
+            border-radius: 4px;
+            color: #ffffff;
+            transition: background 0.15s, color 0.15s;
         }
+        .pub-links a:hover { background: #ffffff; color: var(--bg); }
+        .pub-links i { margin-right: 6px; }
 
-        .paper-title {
-            font-size: 25px;
-            font-weight: bold;
-            color: #FFFFFF;
-        }
+        /* ---- Timelines (layout from styles.css) ---- */
+        .timeline li .description { color: var(--accent); }
+        .timeline li .description .place { color: var(--heading); }
 
-        .paper-authors {
-            font-style: italic;
-            color: #FFFFFF;
-        }
+        footer { padding: 48px 0 40px; color: var(--muted); font-size: 0.9rem; }
 
-        .course {
-            font-weight: bold;
-            color: #FFFFFF;
-        }
-
-        .institution {
-            font-style: italic;
-            color: #FFFFFF;
-        }
-
-        img {
-            border-radius: 50%;
-        }
-
-        .text-lightblue {
-            color: #a0b0d8;
+        @media (max-width: 767px) {
+            #header { padding: 40px 0 36px; text-align: center; }
+            #portrait { max-width: 160px; margin-bottom: 20px; }
+            #header-name { font-size: 2rem; }
+            .social-links { justify-content: center; }
+            .pub-text { margin-top: 16px; }
+            section { padding-top: 40px; }
         }
     </style>
 </head>
 
 <body>
-<div id="header">
+
+<!-- Header -->
+<header id="header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-3 offset-md-1 text-center">
+                <img id="portrait" src="assets/imgs/face.png" class="img-fluid" alt="Finlay Hudson">
+            </div>
+            <div class="col-md-7 pl-md-4">
+                <h1 id="header-name">Finlay Hudson</h1>
+                <div id="header-role">
+                    <span class="nowrap">Senior Applied Researcher, <a href="https://www.hudl.com/" target="_blank" rel="noopener">Hudl</a></span>
+                    <span class="sep">&middot;</span>
+                    <span class="nowrap">PhD Student, <a href="https://www.york.ac.uk/" target="_blank" rel="noopener">University of York</a></span>
+                </div>
+                <div id="header-affil">
+                    <a href="http://www.cs.york.ac.uk/vgl" target="_blank" rel="noopener">VGL group</a>,
+                    <a href="http://www.cs.york.ac.uk/" target="_blank" rel="noopener">Dept. Computer Science</a>
+                </div>
+                <div class="social-links">
+                    <a id="email-york" href="#"><i class="fa-solid fa-envelope"></i>York email</a>
+                    <a id="email-personal" href="#"><i class="fa-solid fa-envelope"></i>Personal email</a>
+                    <a href="https://github.com/finlay-hudson"><i class="fa-brands fa-github"></i>GitHub</a>
+                    <a href="https://scholar.google.com/citations?user=e_czAXQAAAAJ&hl"><i class="fa-brands fa-google-scholar"></i>Scholar</a>
+                    <a href="https://uk.linkedin.com/in/finlay-hudson-msc-94a371a5"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
+                    <a href="https://bsky.app/profile/fhudson.bsky.social"><i class="fa-brands fa-bluesky"></i>Bluesky</a>
+                    <a href="assets/cv.pdf"><i class="fa-solid fa-file-lines"></i>CV</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- About -->
+<section>
     <div class="container">
         <div class="row">
-            <div class="col-sm-3 offset-sm-1">
-                <img src="assets/imgs/face.png" class="img-fluid" alt="Avatar">
-            </div>
-
-            <div class="col">
-                <div id="header-text-name">
-                    Finlay Hudson
-                </div>
-                <div id="header-text-email">
-                    <script>
-                        var part1 = "finlay.gc.hudson";
-                        var part2 = "@";
-                        var part3 = "york.ac.uk";
-                        document.write('<a href="mailto:' + part1 + part2 + part3 + '">' + part1 + part2 + part3 + '</a>');
-                    </script>
-                    |
-                    <script>
-                        var part1 = "finlay.hudson";
-                        var part2 = "@";
-                        var part3 = "hotmail.com";
-                        document.write('<a href="mailto:' + part1 + part2 + part3 + '">' + part1 + part2 + part3 + '</a>');
-                    </script>
-                </div>
-                <div id="header-text-dept">
-                    <a href="http://www.cs.york.ac.uk/vgl" target="_blank" rel="noopener">
-                        <span>VGL group</span>
-                    </a>
-                </div>
-                <div id="header-text-dept">
-                    <a href="http://www.cs.york.ac.uk/" target="_blank" rel="noopener">
-                        <span>Dept. Computer Science</span>
-                    </a>
-                </div>
-                <div id="header-text-dept">
-                    <a href="http://www.york.ac.uk/" target="_blank" rel="noopener">
-                        <span>University of York</span>
-                    </a>
-                </div>
-                <div>
-                    <a href="https://github.com/finlay-hudson">[GitHub]</a>
-                    <a href="https://scholar.google.com/citations?user=e_czAXQAAAAJ&hl">[Google Scholar]</a>
-                    <a href="https://uk.linkedin.com/in/finlay-hudson-msc-94a371a5">[LinkedIn]</a>
-                    <a href="https://bsky.app/profile/fhudson.bsky.social">[Bluesky]</a>
-                    <a href="https://finlay-hudson.github.io/assets/cv.pdf">[CV]</a>
-                    <a href="thesis/index.html">[Thesis]</a></div>
-
-
-            </div>
-
-        </div>
-    </div>
-</div>
-
-
-<section>
-    <div class="container">
-        <div class="row vspace-top">
-            <div class="col offset-sm-1">
-                <h1>Bio</h1>
-                <p class="main-text-desc">
-                    I am a PhD student at The University of York, supervised by <a
-                        href="https://www-users.cs.york.ac.uk/wsmith/">Prof. William Smith</a>.
+            <div class="col-md-10 offset-md-1">
+                <h2 class="section-title">About</h2>
+                <p class="bio">
+                    I am a Senior Applied Researcher at <a href="https://www.hudl.com/">Hudl</a>, focusing on tracking
+                    problems in broadcast sports footage, and a PhD student at the University of York, supervised by
+                    <a href="https://www-users.cs.york.ac.uk/wsmith/">Prof. William Smith</a>.
                     My research focuses on computer vision-based scene understanding, emphasising the integration of
                     non-visual features and semantic or temporal cues. I aim to minimise reliance on task-specific data,
-                    reducing the need for extensive dataset curation, to enhance the flexibility and
-                    adaptability of computer vision systems for diverse applications. I am particularly interested in
-                    test-time training, large foundation models, and diffusion-based techniques, primarily for
-                    addressing
-                    segmentation and tracking tasks in video data.
+                    reducing the need for extensive dataset curation, to enhance the flexibility and adaptability of
+                    computer vision systems for diverse applications. I am particularly interested in test-time training,
+                    large foundation models, and diffusion-based techniques, primarily for addressing segmentation and
+                    tracking tasks in video data.
                 </p>
             </div>
         </div>
     </div>
 </section>
 
-<section>
+<!-- Publications -->
+<section id="publications">
     <div class="container">
-        <div class="row vspace-top">
-            <div class="col offset-sm-1">
-                <h1>Timeline</h1>
-                <br>
+        <div class="row">
+            <div class="col-md-10 offset-md-1">
+                <h2 class="section-title">Publications</h2>
+
+                <div class="pub row no-gutters align-items-center">
+                    <div class="col-md-5">
+                        <div class="pub-media">
+                            <video muted loop playsinline preload="none" poster="assets/videos/home/tapout.jpg"
+                                   aria-label="TAP-Out: outpainted 360 degree view with the narrow input video inset">
+                                <source src="assets/videos/home/tapout.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                    <div class="col-md-7 pl-md-4 pub-text">
+                        <span class="venue">BMVC 2026</span>
+                        <div class="pub-title"><a href="tapout/">TAP-Out: Tracking Any Point in 360&deg; via Outpainting</a></div>
+                        <div class="pub-authors"><span class="me">Finlay Hudson</span>,
+                            <a href="https://jadgardner.github.io/">James A. D. Gardner</a>,
+                            <a href="https://www-users.york.ac.uk/~waps101/">William A. P. Smith</a></div>
+                        <p class="pub-desc">Tracks points after they leave the camera's view by outpainting the full
+                            360&deg; scene with a generative video model, then tracking on object-centred crops.</p>
+                        <div class="pub-links">
+                            <a href="tapout/"><i class="fa-solid fa-globe"></i>Project Page</a>
+                            <a href="https://arxiv.org/abs/2611.00406"><i class="fa-solid fa-file-pdf"></i>Paper</a>
+                            <a href="https://github.com/finlay-hudson/TAP-Out"><i class="fa-brands fa-github"></i>Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pub row no-gutters align-items-center">
+                    <div class="col-md-5">
+                        <div class="pub-media">
+                            <video muted loop playsinline preload="none" poster="assets/videos/home/real_vas.jpg"
+                                   aria-label="Real-VAS: amodal masks for an occluded chicken and a ball hidden under a cup">
+                                <source src="assets/videos/home/real_vas.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                    <div class="col-md-7 pl-md-4 pub-text">
+                        <span class="venue preprint">arXiv 2026</span>
+                        <div class="pub-title"><a href="real_vas/">Real-VAS: A Real-World Video Amodal Segmentation Dataset</a></div>
+                        <div class="pub-authors"><span class="me">Finlay Hudson</span>,
+                            <a href="https://www-users.york.ac.uk/~waps101/">William A. P. Smith</a></div>
+                        <p class="pub-desc">A benchmark for amodal video segmentation on real footage, with exact
+                            ground truth for occluded and contained objects built by compositing real video.</p>
+                        <div class="pub-links">
+                            <a href="real_vas/"><i class="fa-solid fa-globe"></i>Project Page</a>
+                            <a href="https://arxiv.org/abs/2611.00430"><i class="fa-solid fa-file-pdf"></i>Paper</a>
+                            <a href="https://github.com/finlay-hudson/Real-VAS"><i class="fa-brands fa-github"></i>Code</a>
+                            <a href="https://huggingface.co/datasets/fhudson96/Real-VAS"><i class="fa-solid fa-database"></i>Dataset</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pub row no-gutters align-items-center">
+                    <div class="col-md-5">
+                        <div class="pub-media">
+                            <video muted loop playsinline preload="none" poster="assets/videos/home/tapvid360.jpg"
+                                   aria-label="TAPVid-360: a narrow view moving around a 360 degree video, with tracked points">
+                                <source src="assets/videos/home/tapvid360.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                    <div class="col-md-7 pl-md-4 pub-text">
+                        <span class="venue">NeurIPS 2025 &middot; Datasets &amp; Benchmarks</span>
+                        <div class="pub-title"><a href="tapvid360/">TAPVid-360: Tracking Any Point in 360 from Narrow Field of View Video</a></div>
+                        <div class="pub-authors"><span class="me">Finlay Hudson</span>,
+                            <a href="https://jadgardner.github.io/">James A. D. Gardner</a>,
+                            <a href="https://www-users.york.ac.uk/~waps101/">William A. P. Smith</a></div>
+                        <p class="pub-desc">A task and benchmark for predicting the 3D direction to points in a
+                            narrow field-of-view video, even after they leave the frame, supervised with 360&deg; video.</p>
+                        <div class="pub-links">
+                            <a href="tapvid360/"><i class="fa-solid fa-globe"></i>Project Page</a>
+                            <a href="https://arxiv.org/abs/2511.21946"><i class="fa-solid fa-file-pdf"></i>Paper</a>
+                            <a href="https://github.com/finlay-hudson/TAPVid360"><i class="fa-brands fa-github"></i>Code</a>
+                            <a href="https://huggingface.co/datasets/fhudson96/TAPVid360-10k"><i class="fa-solid fa-database"></i>Dataset</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pub row no-gutters align-items-center">
+                    <div class="col-md-5">
+                        <div class="pub-media">
+                            <video muted loop playsinline preload="none" poster="assets/videos/home/tabe.jpg"
+                                   aria-label="TABE: amodal masks following objects while they are hidden">
+                                <source src="assets/videos/home/tabe.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                    <div class="col-md-7 pl-md-4 pub-text">
+                        <span class="venue preprint">arXiv 2024</span>
+                        <div class="pub-title"><a href="tabe/">Track Anything Behind Everything: Zero-Shot Amodal Video Object Segmentation</a></div>
+                        <div class="pub-authors"><span class="me">Finlay Hudson</span>,
+                            <a href="https://www-users.york.ac.uk/~waps101/">William A. P. Smith</a></div>
+                        <p class="pub-desc">Zero-shot amodal video segmentation from a single first-frame mask, even
+                            when the object is completely hidden, with the TABE-51 dataset.</p>
+                        <div class="pub-links">
+                            <a href="tabe/"><i class="fa-solid fa-globe"></i>Project Page</a>
+                            <a href="https://arxiv.org/abs/2411.19210"><i class="fa-solid fa-file-pdf"></i>Paper</a>
+                            <a href="https://github.com/finlay-hudson/TABE"><i class="fa-brands fa-github"></i>Code</a>
+                            <a href="https://drive.google.com/file/d/1q5u8aqCt2lZUYVb1M9XuveSi7U1EGP7G/view?usp=sharing"><i class="fa-solid fa-database"></i>Dataset</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pub row no-gutters align-items-center">
+                    <div class="col-md-5">
+                        <div class="pub-media">
+                            <video muted loop playsinline preload="none" poster="assets/videos/home/icfrr.jpg"
+                                   aria-label="ICFRR: retrieved gallery images improving over re-ranking steps">
+                                <source src="assets/videos/home/icfrr.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                    <div class="col-md-7 pl-md-4 pub-text">
+                        <span class="venue preprint">arXiv 2023</span>
+                        <div class="pub-title"><a href="icfrr/">If At First You Don't Succeed: Test Time Re-ranking for Zero-shot, Cross-domain Retrieval</a></div>
+                        <div class="pub-authors"><span class="me">Finlay Hudson</span>,
+                            <a href="https://www-users.york.ac.uk/~waps101/">William A. P. Smith</a></div>
+                        <p class="pub-desc">Test-time re-ranking for zero-shot cross-domain retrieval, such as sketch
+                            to photo, using similarities between gallery images.</p>
+                        <div class="pub-links">
+                            <a href="icfrr/"><i class="fa-solid fa-globe"></i>Project Page</a>
+                            <a href="https://arxiv.org/abs/2303.17703"><i class="fa-solid fa-file-pdf"></i>Paper</a>
+                            <a href="https://github.com/finlay-hudson/ICFRR"><i class="fa-brands fa-github"></i>Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Thesis -->
+<section id="thesis">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-10 offset-md-1">
+                <h2 class="section-title">Thesis</h2>
+                <div class="pub row no-gutters align-items-center">
+                    <div class="col-md-5">
+                        <div class="pub-media">
+                            <video muted loop playsinline preload="none" poster="assets/videos/home/thesis.jpg"
+                                   aria-label="Broadcast ice hockey footage used on the thesis page">
+                                <source src="assets/videos/home/thesis.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                    <div class="col-md-7 pl-md-4 pub-text">
+                        <span class="venue preprint">PhD Thesis &middot; In preparation</span>
+                        <div class="pub-title"><a href="thesis/">Beyond Visual Features</a></div>
+                        <div class="pub-authors"><span class="me">Finlay Hudson</span>, University of York</div>
+                        <p class="pub-desc">
+                            People infer the unseen constantly; vision systems work frame by frame on visible pixels and
+                            lose the thread the moment the evidence goes away. The thesis treats cross-domain retrieval,
+                            amodal video segmentation and out-of-view point tracking as a single problem at three
+                            distances: evidence <i>abstracted</i>, then <i>occluded</i>, then <i>absent</i>. It argues the
+                            barrier is as much one of supervision as of architecture. The project page puts all three to
+                            you at once, on nine seconds of broadcast hockey.
+                        </p>
+                        <div class="pub-links">
+                            <a href="thesis/"><i class="fa-solid fa-globe"></i>Thesis Page</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-10 offset-md-1">
+                <h2 class="section-title">Experience</h2>
                 <ol class="timeline">
                     <li class="is-revealing is-header">
-                        <!-- <span class="point"></span> -->
-                        <img alt="University of York logo" src="assets/imgs/logos/york_uni.png" class="logo" style="transform: scale(0.81);"/>
-                        <p class="description">
-                            University of York<br>
-                            <span class="text-lightblue">PhD Student</span><br>
-                            2021 -
-                        </p>
-                    </li>
-                    <li class="is-revealing is-header">
-                        <!-- <span class="point"></span> -->
                         <img alt="Hudl logo" src="assets/imgs/logos/hudl.png" class="logo" style="transform: scale(0.81);"/>
                         <p class="description">
-                            Hudl<br>
-                            <span class="text-lightblue">Senior Applied Researcher</span><br>
-                            2026 -
+                            <span class="place">Hudl</span><br>Senior Applied Researcher<br>2026 &ndash;
                         </p>
                     </li>
                     <li class="is-revealing is-header">
-                        <!-- <span class="point"></span> -->
                         <img alt="Owl &amp; Lark logo" src="assets/imgs/logos/owl_lark_crop.png" class="logo" style="transform: scale(0.81);"/>
                         <p class="description">
-                            Owl & Lark<br>
-                            <span class="text-lightblue">Lead AI Engineer</span><br>
-                            2024 - 2026
+                            <span class="place">Owl &amp; Lark</span><br>Lead AI Engineer<br>2024 &ndash; 2026
                         </p>
                     </li>
                     <li class="is-revealing is-header">
-                        <!-- <span class="point"></span> -->
-                        <img alt="Spectral Compute logo" src="assets/imgs/logos/spectral_compute.jpeg" class="logo"
-                             style="transform: scale(0.81);"/>
+                        <img alt="Spectral Compute logo" src="assets/imgs/logos/spectral_compute.jpeg" class="logo" style="transform: scale(0.81);"/>
                         <p class="description">
-                            Spectral Compute<br>
-                            <span class="text-lightblue">GPU Software Engineer</span><br>
-                            2023 - 2026
+                            <span class="place">Spectral Compute</span><br>GPU Software Engineer<br>2023 &ndash; 2026
                         </p>
                     </li>
                     <li class="is-revealing is-header">
-                        <!-- <span class="point"></span> -->
                         <img alt="Satis AI logo" src="assets/imgs/logos/satis.jpg" class="logo" style="transform: scale(0.81);"/>
                         <p class="description">
-                            Satis AI<br>
-                            <span class="text-lightblue">Lead Computer Vision Engineer</span><br>
-                            2022 - 2023
+                            <span class="place">Satis AI</span><br>Lead Computer Vision Engineer<br>2022 &ndash; 2023
                         </p>
                     </li>
                     <li class="is-revealing is-header">
-                        <!-- <span class="point"></span> -->
                         <img alt="Visio Impulse logo" src="assets/imgs/logos/visio_impulse.png" class="logo" style="transform: scale(0.81);"/>
                         <p class="description">
-                            Visio Impulse<br>
-                            <span class="text-lightblue">Computer Vision Scientist</span><br>
-                            2020 - 2021
+                            <span class="place">Visio Impulse</span><br>Computer Vision Scientist<br>2020 &ndash; 2021
                         </p>
                     </li>
                     <li class="is-revealing is-header">
-                        <!-- <span class="point"></span> -->
                         <img alt="HayBeeSee logo" src="assets/imgs/logos/haybeesee.jpg" class="logo" style="transform: scale(0.81);"/>
                         <p class="description">
-                            HayBeeSee<br>
-                            <span class="text-lightblue">Robotics Engineer</span><br>
-                            2018 - 2020
+                            <span class="place">HayBeeSee</span><br>Robotics Engineer<br>2018 &ndash; 2020
                         </p>
                     </li>
-                    <!--                    <li class="is-revealing is-header">-->
-                    <!--                        &lt;!&ndash; <span class="point"></span> &ndash;&gt;-->
-                    <!--                        <img alt="University of York logo" src="assets/imgs/logos/york_uni.png" class="logo" style="transform: scale(0.81);"/>-->
-                    <!--                        <p class="description">-->
-                    <!--                            University of York<br>-->
-                    <!--                            Robotics Research Software Engineer<br>-->
-                    <!--                            2018 - 2018-->
-                    <!--                        </p>-->
-                    <!--                    </li>-->
                 </ol>
             </div>
         </div>
     </div>
 </section>
 
-<!--- List of publications --->
-<section>
+<!-- Education -->
+<section id="education">
     <div class="container">
-
-        <div class="row vspace-top mb-4">
-            <div class="col-sm-10 offset-sm-1">
-                <h1>Publications</h1>
-            </div>
-        </div>
-
-        <div class="row align-items-center mb-5">
-            <div class="col-md-6">
-                <img src="tapout/imgs/method.png" alt="TAP-Out pipeline overview"
-                     style="width: 100%; height: auto; border-radius: 8px !important; box-shadow: 0 4px 15px rgba(0,0,0,0.5); background-color: #ffffff;">
-            </div>
-
-            <div class="col-md-6 pl-md-4">
-                <div class="paper-title" style="font-size: 1.4rem; line-height: 1.3;">
-                    TAP-Out: Tracking Any Point in 360&deg; via Outpainting
-                </div>
-                <div class="mt-2">
-                    <b><a href="https://finlay-hudson.github.io/">Finlay Hudson</a></b>,
-                    <a href="https://jadgardner.github.io/">James A. D. Gardner</a>,
-                    <a href="https://www-users.york.ac.uk/~waps101/">William A. P. Smith</a>
-                </div>
-                <div class="mt-1" style="font-style: italic; color: #cccccc;">BMVC 2026</div>
-                <div class="mt-3">
-                    <a href="https://finlay-hudson.github.io/tapout" class="btn btn-sm btn-outline-light mr-1">Project Page</a>
-                    <a href="https://arxiv.org/abs/2611.00406" class="btn btn-sm btn-outline-light mr-1">Paper</a>
-                    <a href="https://github.com/finlay-hudson/TAP-Out" class="btn btn-sm btn-outline-light mr-1">Code</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="row align-items-center mb-5">
-            <div class="col-md-6">
-                <img src="real_vas/imgs/real_vas_fig1.png" alt="Real-VAS dataset examples"
-                     style="width: 100%; height: auto; border-radius: 8px !important; box-shadow: 0 4px 15px rgba(0,0,0,0.5); background-color: #ffffff;">
-            </div>
-
-            <div class="col-md-6 pl-md-4">
-                <div class="paper-title" style="font-size: 1.4rem; line-height: 1.3;">
-                    Real-VAS: A Real-World Video Amodal Segmentation Dataset
-                </div>
-                <div class="mt-2">
-                    <b><a href="https://finlay-hudson.github.io/">Finlay Hudson</a></b>,
-                    <a href="https://www-users.york.ac.uk/~waps101/">William A. P. Smith</a>
-                </div>
-                <div class="mt-1" style="font-style: italic; color: #cccccc;"><a href="https://arxiv.org/abs/2611.00430">arXiv:2611.00430</a></div>
-                <div class="mt-3">
-                    <a href="https://finlay-hudson.github.io/real_vas" class="btn btn-sm btn-outline-light mr-1">Project Page</a>
-                    <a href="https://arxiv.org/abs/2611.00430" class="btn btn-sm btn-outline-light mr-1">Paper</a>
-                    <a href="https://github.com/finlay-hudson/Real-VAS" class="btn btn-sm btn-outline-light mr-1">Code</a>
-                    <a href="https://huggingface.co/datasets/fhudson96/Real-VAS" class="btn btn-sm btn-outline-light mr-1">Dataset</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="row align-items-center mb-5">
-            <div class="col-md-6">
-                <video playsinline autoplay loop preload muted class="pub-video"
-                       style="width: 100%; height: auto; border-radius: 8px !important; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
-                    <source src="tapvid360/videos/single_example_for_homepage.mp4" type="video/mp4">
-                </video>
-            </div>
-
-            <div class="col-md-6 pl-md-4">
-                <div class="paper-title" style="font-size: 1.4rem; line-height: 1.3;">
-                    TAPVid360: Tracking Any Point in 360 from Narrow Field of View Video
-                </div>
-                <div class="mt-2">
-                    <b><a href="https://finlay-hudson.github.io/">Finlay Hudson</a></b>,
-                    <a href="https://jadgardner.github.io/">James A. D. Gardner</a>,
-                    <a href="https://www-users.york.ac.uk/~waps101/">William A. P. Smith</a>
-                </div>
-                <div class="mt-1" style="font-style: italic; color: #cccccc;">NeurIPS 2025 (Datasets &amp; Benchmarks)</div>
-                <div class="mt-3">
-                    <a href="https://finlay-hudson.github.io/tapvid360" class="btn btn-sm btn-outline-light mr-1">Project Page</a>
-                    <a href="https://arxiv.org/abs/2511.21946" class="btn btn-sm btn-outline-light mr-1">Paper</a>
-                    <a href="https://github.com/finlay-hudson/TAPVid360" class="btn btn-sm btn-outline-light mr-1">Code</a>
-                    <a href="https://huggingface.co/datasets/fhudson96/TAPVid360-10k" class="btn btn-sm btn-outline-light">Dataset</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="row align-items-center mb-5">
-            <div class="col-md-6">
-                <video playsinline autoplay loop preload muted class="pub-video"
-                       style="width: 100%; height: auto; border-radius: 8px !important; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
-                    <source src="tabe/videos/results_vids/TABE-51.mp4" type="video/mp4">
-                </video>
-            </div>
-
-            <div class="col-md-6 pl-md-4">
-                <div class="paper-title" style="font-size: 1.4rem; line-height: 1.3;">
-                    Track Anything Behind Everything: Zero-Shot Amodal Video Object Segmentation
-                </div>
-                <div class="mt-2">
-                    <b><a href="https://finlay-hudson.github.io/">Finlay Hudson</a></b>,
-                    <a href="https://www-users.york.ac.uk/~waps101/">William A. P. Smith</a>
-                </div>
-                <div class="mt-1" style="font-style: italic; color: #cccccc;"><a href="https://arxiv.org/abs/2411.19210">arXiv:2411.19210</a></div>
-                <div class="mt-3">
-                    <a href="https://finlay-hudson.github.io/tabe" class="btn btn-sm btn-outline-light mr-1">Project Page</a>
-                    <a href="https://arxiv.org/abs/2411.19210" class="btn btn-sm btn-outline-light mr-1">Paper</a>
-                    <a href="https://github.com/finlay-hudson/TABE" class="btn btn-sm btn-outline-light mr-1">Code</a>
-                    <a href="https://drive.google.com/file/d/1q5u8aqCt2lZUYVb1M9XuveSi7U1EGP7G/view?usp=sharing" class="btn btn-sm btn-outline-light">Dataset</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="row align-items-center mb-5">
-            <div class="col-md-6">
-                <img src="assets/imgs/icfrr_overveiw.png" alt="ICFRR Overview"
-                     style="width: 100%; height: auto; border-radius: 8px !important; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
-            </div>
-
-            <div class="col-md-6 pl-md-4">
-                <div class="paper-title" style="font-size: 1.4rem; line-height: 1.3;">
-                    If At First You Don't Succeed: Test Time Re-ranking for Zero-shot, Cross-domain Retrieval
-                </div>
-                <div class="mt-2">
-                    <b><a href="https://finlay-hudson.github.io/">Finlay Hudson</a></b>,
-                    <a href="https://www-users.york.ac.uk/~waps101/">William A. P. Smith</a>
-                </div>
-                <div class="mt-1" style="font-style: italic; color: #cccccc;"><a href="https://arxiv.org/abs/2303.17703">arXiv:2303.17703</a></div>
-                <div class="mt-3">
-                    <a href="https://finlay-hudson.github.io/icfrr/" class="btn btn-sm btn-outline-light mr-1">Project Page</a>
-                    <a href="https://arxiv.org/abs/2303.17703" class="btn btn-sm btn-outline-light mr-1">Paper</a>
-                    <a href="https://github.com/finlay-hudson/ICFRR" class="btn btn-sm btn-outline-light">Code</a>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!--- Thesis --->
-<section>
-    <div class="container">
-        <div class="row vspace-top">
-            <div class="col offset-sm-1">
-                <h1>Thesis</h1>
-                <p class="main-text-desc">
-                    <span class="paper-title">Beyond Visual Features</span><br>
-                    PhD thesis, University of York, in preparation. People infer the unseen constantly; vision
-                    systems work frame by frame on visible pixels and lose the thread the moment the evidence
-                    goes away. The thesis treats cross-domain retrieval, amodal video segmentation and out-of-view
-                    point tracking as a single problem at three distances: evidence <i>abstracted</i>, then
-                    <i>occluded</i>, then <i>absent</i>. It argues the barrier is as much one of supervision as
-                    of architecture. The project page puts all three to you at once, on nine seconds of
-                    broadcast hockey.
-                </p>
-                <div><a href="thesis/index.html">[Thesis Page]</a></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-<!--- List of education --->
-<section>
-    <div class="container">
-        <div class="row vspace-top">
-            <div class="col offset-sm-1">
-                <br>
-                <h1>Education</h1>
-                <br>
+        <div class="row">
+            <div class="col-md-10 offset-md-1">
+                <h2 class="section-title">Education</h2>
                 <ol class="timeline">
                     <li class="is-revealing is-header">
-                        <!-- <span class="point"></span> -->
                         <img alt="University of York logo" src="assets/imgs/logos/york_uni.png" class="logo" style="transform: scale(0.81);"/>
                         <p class="description">
-                            University of York<br>
-                            <span class="text-lightblue">PhD in Computer Vision and Machine Learning</span><br>
-                            2021 -
+                            <span class="place">University of York</span><br>PhD in Computer Vision and Machine Learning<br>2021 &ndash;
                         </p>
                     </li>
                     <li class="is-revealing is-header">
-                        <!-- <span class="point"></span> -->
-                        <img alt="University of York logo" src="assets/imgs/logos/york_uni.png" class="logo"
-                             style="transform: scale(0.81);"/>
+                        <img alt="University of York logo" src="assets/imgs/logos/york_uni.png" class="logo" style="transform: scale(0.81);"/>
                         <p class="description">
-                            University of York<br>
-                            <span class="text-lightblue">MSc Intelligent Robotics</span><br>
-                            <i> Distinction </i><br>
-                            <span class="text-lightblue">2017 - 2018</span>
+                            <span class="place">University of York</span><br>MSc Intelligent Robotics<br><i>Distinction</i><br>2017 &ndash; 2018
                         </p>
                     </li>
                     <li class="is-revealing is-header">
-                        <!-- <span class="point"></span> -->
                         <img alt="Anglia Ruskin University logo" src="assets/imgs/logos/aru.png" class="logo" style="transform: scale(0.81);"/>
                         <p class="description">
-                            Anglia Ruskin University, Cambridge<br>
-                            <span class="text-lightblue">BSc (Hons), Audio and Music Technology</span><br>
-                            <i>1st Class + Richer Sounds Award</i><br>
-                            <span class="text-lightblue">2014 - 2017</span>
+                            <span class="place">Anglia Ruskin University, Cambridge</span><br>BSc (Hons), Audio and Music Technology<br><i>1st Class + Richer Sounds Award</i><br>2014 &ndash; 2017
                         </p>
                     </li>
                 </ol>
@@ -511,88 +489,42 @@
     </div>
 </section>
 
-<!--<section>-->
-
-<!--    <div class="container">-->
-<!--        <div class="vspace-top">-->
-<!--            <h1>Education</h1>-->
-<!--        </div>-->
-<!--        <ol class="timeline">-->
-<!--            <li class="is-revealing is-header">-->
-<!--                &lt;!&ndash; <span class="point"></span> &ndash;&gt;-->
-<!--                <img alt="University of York logo" src="assets/imgs/logos/york_uni.png" class="logo" style="transform: scale(0.81);"/>-->
-<!--                <p class="description">-->
-<!--                    University of York<br>-->
-<!--                    PhD in Computer Vision and Machine Learning<br>-->
-<!--                    2021 - -->
-<!--                </p>-->
-<!--            </li>-->
-<!--        </ol>-->
-<!--        <ol class="timeline">-->
-<!--            <li class="is-revealing is-header">-->
-<!--                &lt;!&ndash; <span class="point"></span> &ndash;&gt;-->
-<!--                <img alt="University of York logo" src="assets/imgs/logos/york_uni.png" class="logo" style="transform: scale(0.81);"/>-->
-<!--                <p class="description">-->
-<!--                    University of York<br>-->
-<!--                    MSc Intelligent Robotics<br>-->
-<!--                    Distinction<br>-->
-<!--                    2017 - 2018-->
-<!--                </p>-->
-<!--            </li>-->
-<!--        </ol>-->
-
-<!--        &lt;!&ndash;        <ul class="ul-edu fa-ul">&ndash;&gt;-->
-<!--        &lt;!&ndash;            <li>&ndash;&gt;-->
-<!--        &lt;!&ndash;                <i class="fa-li fas fa-graduation-cap"></i>&ndash;&gt;-->
-<!--        &lt;!&ndash;                <div class="description">&ndash;&gt;-->
-<!--        &lt;!&ndash;                    <p class="course">PhD in Computer Vision and Machine Learning, 2021 - Present</p>&ndash;&gt;-->
-<!--        &lt;!&ndash;                    <p class="institution">University of York</p>&ndash;&gt;-->
-<!--        &lt;!&ndash;                </div>&ndash;&gt;-->
-<!--        &lt;!&ndash;            </li>&ndash;&gt;-->
-
-<!--        &lt;!&ndash;            <li>&ndash;&gt;-->
-<!--        &lt;!&ndash;                <i class="fa-li fas fa-graduation-cap"></i>&ndash;&gt;-->
-<!--        &lt;!&ndash;                <div class="description">&ndash;&gt;-->
-<!--        &lt;!&ndash;                    <p class="course">MSc Intelligent Robotics, Distinction, 2017 - 2018</p>&ndash;&gt;-->
-<!--        &lt;!&ndash;                    <p class="institution">University of York</p>&ndash;&gt;-->
-<!--        &lt;!&ndash;                </div>&ndash;&gt;-->
-<!--        &lt;!&ndash;            </li>&ndash;&gt;-->
-
-<!--        &lt;!&ndash;            <li>&ndash;&gt;-->
-<!--        &lt;!&ndash;                <i class="fa-li fas fa-graduation-cap"></i>&ndash;&gt;-->
-<!--        &lt;!&ndash;                <div class="description">&ndash;&gt;-->
-<!--        &lt;!&ndash;                    <p class="course">BSc (Hons), Audio and Music Technology; 1st Class + Richer Sounds Award, 2014 - 2017</p>&ndash;&gt;-->
-<!--        &lt;!&ndash;                    <p class="institution">Anglia Ruskin University, Cambridge</p>&ndash;&gt;-->
-<!--        &lt;!&ndash;                </div>&ndash;&gt;-->
-<!--        &lt;!&ndash;            </li>&ndash;&gt;-->
-<!--        &lt;!&ndash;        </ul>&ndash;&gt;-->
-<!--    </div>-->
-<!--</section>-->
-
-
-<section>
+<footer>
     <div class="container">
-        <div class="row vspace-top">
-            <div class="col offset-sm-1">
-                <div>
-                    <p class="main-text-desc">
-                        Credit to <a
-                            href="https://jadgardner.github.io/">James Gardner</a> and <a
-                            href="https://yaochih.github.io/">Yao-Chih
-                        Lee</a> for inspiring elements of this page design.
-                    </p>
-                </div>
-                <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
-                <script src="assets/bootstrap/jquery.js"></script>
-                <!-- Include all compiled plugins (below), or include individual files as needed -->
-                <script src="assets/bootstrap/bootstrap.js"></script>
-
-
+        <div class="row">
+            <div class="col-md-10 offset-md-1">
+                Credit to <a href="https://jadgardner.github.io/">James Gardner</a> and
+                <a href="https://yaochih.github.io/">Yao-Chih Lee</a> for inspiring elements of this page design.
             </div>
         </div>
     </div>
-    </div>
-</section>
-</body>
+</footer>
 
+<script>
+    // Email addresses are assembled here to keep them away from simple scrapers.
+    (function () {
+        var york = ["finlay.gc.hudson", "york.ac.uk"], personal = ["finlay.hudson", "hotmail.com"];
+        document.getElementById("email-york").href = "mailto:" + york[0] + "@" + york[1];
+        document.getElementById("email-personal").href = "mailto:" + personal[0] + "@" + personal[1];
+    })();
+
+    // Play each animation only while it is on screen; respect reduced-motion settings.
+    (function () {
+        var videos = document.querySelectorAll(".pub-media video");
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce) return;
+        if (!("IntersectionObserver" in window)) {
+            videos.forEach(function (v) { v.play().catch(function () {}); });
+            return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) { e.target.play().catch(function () {}); }
+                else { e.target.pause(); }
+            });
+        }, {threshold: 0.25});
+        videos.forEach(function (v) { io.observe(v); });
+    })();
+</script>
+</body>
 </html>
